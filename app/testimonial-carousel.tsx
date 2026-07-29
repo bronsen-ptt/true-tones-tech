@@ -254,6 +254,11 @@ export default function TestimonialCarousel() {
           {String(testimonials.length).padStart(2, "0")}
         </span>
       </div>
+      <div className="section-action section-action--testimonial">
+        <a className="button" href="#contact">
+          Request help for your church <span aria-hidden="true">↘</span>
+        </a>
+      </div>
     </section>
   );
 }

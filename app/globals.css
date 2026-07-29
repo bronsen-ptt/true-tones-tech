@@ -560,6 +560,8 @@ body:has(#mobile-preview:target) .cta {
 }
 
 .service-card {
+  display: flex;
+  flex-direction: column;
   position: relative;
   min-height: 440px;
   padding: 2rem;
@@ -656,15 +658,26 @@ body:has(#mobile-preview:target) .cta {
   color: var(--green-bright);
 }
 
-.service-card a {
-  position: absolute;
-  bottom: 2rem;
-  left: 2rem;
+.service-card .service-card__button {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  width: 100%;
+  margin-top: auto;
+  padding-inline: 1rem;
   color: var(--white);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  text-align: center;
+}
+
+.section-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.5rem;
+}
+
+.section-action--testimonial {
+  justify-content: center;
+  margin-top: 2rem;
 }
 
 .process-list {
@@ -1726,6 +1739,15 @@ footer nav a {
 
   .service-card {
     min-height: 420px;
+  }
+
+  .section-action,
+  .section-action--testimonial {
+    justify-content: stretch;
+  }
+
+  .section-action .button {
+    width: 100%;
   }
 
   .process-list li {

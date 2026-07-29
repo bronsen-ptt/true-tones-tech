@@ -1,4 +1,5 @@
 import ContactForm from "./contact-form";
+import ServiceRequestLink from "./service-request-link";
 import TestimonialCarousel from "./testimonial-carousel";
 
 const services = [
@@ -9,6 +10,7 @@ const services = [
     description:
       "Clear, dependable sound—from troubleshooting and tuning to thoughtful upgrades and team training.",
     details: ["Mixers & microphones", "Speaker systems", "Operator training"],
+    formValue: "Audio",
   },
   {
     number: "02",
@@ -17,6 +19,7 @@ const services = [
     description:
       "Projection, displays, and signal routing that help every person in the room stay connected.",
     details: ["Screens & projection", "Video distribution", "Presentation systems"],
+    formValue: "Video",
   },
   {
     number: "03",
@@ -25,6 +28,7 @@ const services = [
     description:
       "Reliable streaming systems that carry the message beyond the walls without adding weekly stress.",
     details: ["Cameras & switchers", "Audio integration", "Workflow reliability"],
+    formValue: "Livestreaming",
   },
   {
     number: "04",
@@ -33,6 +37,7 @@ const services = [
     description:
       "Organized, church-ready networks with the coverage and stability your people and systems need.",
     details: ["Church Wi-Fi", "Structured cabling", "Rack organization"],
+    formValue: "Networking",
   },
   {
     number: "05",
@@ -41,6 +46,7 @@ const services = [
     description:
       "Practical camera and monitoring solutions designed to support safer, more aware church facilities.",
     details: ["Camera systems", "Remote monitoring", "Technology planning"],
+    formValue: "Security",
   },
   {
     number: "06",
@@ -49,6 +55,7 @@ const services = [
     description:
       "Clear, welcoming websites that help people find your church, know what to expect, and take a next step.",
     details: ["New church websites", "Content & design refreshes", "Ongoing guidance"],
+    formValue: "Church website",
     new: true,
   },
 ];
@@ -224,9 +231,14 @@ export default function Home() {
                     <li key={detail}>{detail}</li>
                   ))}
                 </ul>
-                <a href="#contact" aria-label={`Ask about ${service.title}`}>
-                  Ask about this service <span aria-hidden="true">↗</span>
-                </a>
+                <ServiceRequestLink
+                  label={
+                    service.title === "Church Websites"
+                      ? "Request website help"
+                      : `Request ${service.title.toLowerCase()} help`
+                  }
+                  service={service.formValue}
+                />
               </article>
             ))}
           </div>
@@ -253,6 +265,12 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <div className="section-action">
+            <a className="button" href="#contact">
+              Talk through your church&apos;s needs{" "}
+              <span aria-hidden="true">↘</span>
+            </a>
+          </div>
         </section>
 
         <section className="process section">
@@ -277,6 +295,11 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <div className="section-action">
+            <a className="button" href="#contact">
+              Start a technology request <span aria-hidden="true">↘</span>
+            </a>
+          </div>
         </section>
 
         <TestimonialCarousel />
@@ -406,8 +429,8 @@ export default function Home() {
               respect for the church’s mission—because a reliable system should
               help people focus on the message, not the equipment.
             </p>
-            <a className="text-link text-link--dark" href="#contact">
-              Start a conversation <span aria-hidden="true">↗</span>
+            <a className="button" href="#contact">
+              Start a conversation <span aria-hidden="true">↘</span>
             </a>
           </div>
         </section>
