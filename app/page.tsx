@@ -1,4 +1,5 @@
 import ContactForm from "./contact-form";
+import TestimonialCarousel from "./testimonial-carousel";
 
 const services = [
   {
@@ -278,7 +279,10 @@ export default function Home() {
           </ol>
         </section>
 
-        <section className="testimonial section" id="testimonials">
+        <TestimonialCarousel />
+        {false && (
+          <>
+        <section className="testimonial section" id="legacy-testimonials">
           <div className="quote-mark" aria-hidden="true">“</div>
           <blockquote>
             Bronsen was dependable, honest, respectful, and committed to doing
@@ -379,6 +383,9 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+          </>
+        )}
 
         <section className="about section" id="about">
           <div className="portrait-placeholder">
