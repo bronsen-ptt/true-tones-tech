@@ -17,7 +17,30 @@ test("renders the finished True Tones Tech homepage", async () => {
   assert.match(html, /Church Websites/);
   assert.match(html, /Bronsen Hartley, servant \/ founder/);
   assert.match(html, /Pastor Kris Casey/);
+  assert.match(html, /application\/ld\+json/i);
+  assert.match(html, /"@type":"Organization"/);
+  assert.match(html, /"name":"True Tones Tech"/);
+  assert.match(html, /"telephone":"\+1-207-217-5724"/);
   assert.doesNotMatch(html, /codex-preview|Building your site|taking shape/i);
+});
+
+test("publishes search-engine discovery files", async () => {
+  const robots = await readFile(
+    new URL("../out/robots.txt", import.meta.url),
+    "utf8",
+  );
+  const sitemap = await readFile(
+    new URL("../out/sitemap.xml", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(robots, /User-Agent: \*/i);
+  assert.match(robots, /Allow: \//i);
+  assert.match(
+    robots,
+    /Sitemap: https:\/\/truetonestech\.com\/sitemap\.xml/i,
+  );
+  assert.match(sitemap, /<loc>https:\/\/truetonestech\.com\/<\/loc>/i);
 });
 
 test("renders a complete and accessible contact form", async () => {
