@@ -120,17 +120,9 @@ export default function TestimonialCarousel() {
       onMouseEnter={() => setInteracting(true)}
       onMouseLeave={() => setInteracting(false)}
     >
-      <div className="testimonial-carousel__heading">
-        <div>
-          <p className="eyebrow">What pastors are saying</p>
-          <h2 id="testimonials-title">
-            Trusted help for churches with real technical needs.
-          </h2>
-        </div>
-        <p>
-          Church leaders share how True Tones Tech helped their ministries move
-          forward with clarity, reliable systems, and hands-on training.
-        </p>
+      <div className="center">
+        <p className="eyebrow">From the churches I’ve served</p>
+        <h2 id="testimonials-title">What pastors say about my AV work</h2>
       </div>
 
       <div
@@ -253,11 +245,6 @@ export default function TestimonialCarousel() {
           {String(currentIndex + 1).padStart(2, "0")} /{" "}
           {String(testimonials.length).padStart(2, "0")}
         </span>
-      </div>
-      <div className="section-action section-action--testimonial">
-        <a className="button" href="#contact">
-          Request help for your church <span aria-hidden="true">↘</span>
-        </a>
       </div>
     </section>
   );

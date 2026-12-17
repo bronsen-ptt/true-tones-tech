@@ -8,15 +8,11 @@ async function render() {
 
 test("renders the finished True Tones Tech homepage", async () => {
   const html = await render();
-  assert.match(
-    html,
-    /<title>True Tones Tech \| Church Technology That Supports Ministry<\/title>/i,
-  );
-  assert.match(html, /Helping churches be/);
-  assert.match(html, /seen, heard/);
-  assert.match(html, /Church Websites/);
-  assert.match(html, /Bronsen Hartley, servant \/ founder/);
+  assert.match(html, /<title>True Tones Tech \| Remote Tech Manager for Churches<\/title>/i);
+  assert.match(html, /Bronsen Hartley, founder/);
   assert.match(html, /Pastor Kris Casey/);
+  assert.doesNotMatch(html, /portrait placeholder/i);
+  assert.match(html, /facebook.com\/profile.php\?id=61597767268810/);
   assert.match(html, /application\/ld\+json/i);
   assert.match(html, /"@type":"Organization"/);
   assert.match(html, /"name":"True Tones Tech"/);
@@ -53,6 +49,7 @@ test("renders a complete and accessible contact form", async () => {
   assert.match(html, /<form[^>]*class="contact-form"/i);
   assert.match(html, /Request church technology help/);
   assert.match(html, /name="Name"/);
+  assert.match(html, /name="Church link"/);
   assert.match(html, /name="Church or organization"/);
   assert.match(html, /<input(?=[^>]*name="email")(?=[^>]*required)[^>]*>/i);
   assert.match(
@@ -73,4 +70,25 @@ test("renders a complete and accessible contact form", async () => {
   assert.match(source, /aria-live="polite"/);
   assert.match(source, /status === "success"/);
   assert.match(source, /status === "error"/);
+});
+
+test("monthly plans lead the page and AV is quoted separately", async () => {
+  const html = (await render()).split("</main>")[0];
+  const start = html.indexOf('id="plans"');
+  const av = html.indexOf('id="av"');
+  assert.ok(start > 0 && av > start);
+  const plans = html.slice(start, av);
+  assert.match(plans, /Website Care[\s\S]*?\$200/);
+  assert.match(plans, /Website \+ Outreach[\s\S]*?\$350/);
+  assert.match(plans, /pays Facebook directly/);
+  assert.match(plans, /newsletter/);
+  assert.match(plans, /Third-party hosting and domain fees are separate/);
+  assert.match(plans, /Compare my current costs/);
+  assert.match(html.slice(av), /day rate depends on the work/);
+  for (const service of ["Website Care","Website + Outreach","New website or redesign","Website cost &amp; hosting review","On-site AV installation &amp; integration","Audio engineering / room tuning","Sound system installation"]) {
+    assert.ok(html.includes("<option>" + service + "</option>"), service);
+  }
+  for (const [,target] of html.matchAll(/href="#([\w-]+)"/g)) {
+    assert.ok(html.includes('id="' + target + '"'), target);
+  }
 });

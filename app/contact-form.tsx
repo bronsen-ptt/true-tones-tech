@@ -1,5 +1,6 @@
 "use client";
 
+import { services } from "./offer";
 import { FormEvent, useState } from "react";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -51,16 +52,7 @@ export default function ContactForm() {
       method="POST"
       onSubmit={handleSubmit}
     >
-      <div className="contact-form__heading">
-        <div>
-          <p className="eyebrow">Request church technology help</p>
-          <h3>Tell us what is getting in the way.</h3>
-        </div>
-        <p>
-          Share what you are working through. Bronsen will follow up personally
-          to understand the need and help identify a practical next step.
-        </p>
-      </div>
+      <h3>Request church technology help</h3>
 
       <input
         aria-hidden="true"
@@ -137,28 +129,27 @@ export default function ContactForm() {
         </label>
 
         <label>
+          <span>Website or Facebook link</span>
+          <input type="text" inputMode="url" name="Church link" placeholder="Optional" />
+        </label>
+
+        <label className="contact-form__full">
           <span>What can we help with? *</span>
           <select defaultValue="" name="Service needed" required>
             <option disabled value="">
               Choose a service
             </option>
-            <option>Audio</option>
-            <option>Video</option>
-            <option>Livestreaming</option>
-            <option>Networking</option>
-            <option>Security</option>
-            <option>Church website</option>
-            <option>Several systems / not sure yet</option>
+            {services.map(service => <option key={service}>{service}</option>)}
           </select>
         </label>
 
         <label className="contact-form__full">
-          <span>What is happening? *</span>
+          <span>How can I help? *</span>
           <textarea
             name="Message"
-            placeholder="Tell us about the challenge, what equipment you have, and what a good outcome would look like."
+            placeholder="What takes the most time each week? What would you like to improve?"
             required
-            rows={6}
+            rows={4}
           />
         </label>
 
