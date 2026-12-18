@@ -1,25 +1,28 @@
 "use client";
 
 import { contactEmail, services } from "./offer";
+import { inquiryEmail } from "./inquiry-email.mjs";
 import { FormEvent, useState } from "react";
 
-type FormStatus = "idle" | "submitting" | "success" | "error";
+type FormStatus = "idle" | "submitting" | "delayed" | "success" | "error";
 
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${contactEmail}`;
 
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
+  const sending = status === "submitting" || status === "delayed";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const form = event.currentTarget;
 
-    if (!form.reportValidity()) {
+    if (sending || !form.reportValidity()) {
       return;
     }
 
     setStatus("submitting");
+    const delay = window.setTimeout(() => setStatus("delayed"), 10000);
 
     try {
       const response = await fetch(FORM_ENDPOINT, {
@@ -42,6 +45,8 @@ export default function ContactForm() {
       setStatus("success");
     } catch {
       setStatus("error");
+    } finally {
+      window.clearTimeout(delay);
     }
   }
 
@@ -162,8 +167,8 @@ export default function ContactForm() {
       </div>
 
       <div className="contact-form__footer">
-        <button className="button" disabled={status === "submitting"} type="submit">
-          {status === "submitting" ? "Sending request…" : "Send request"}
+        <button className="button" disabled={sending} type="submit">
+          {sending ? "Sending request…" : "Send request"}
           <span aria-hidden="true">↗</span>
         </button>
 
@@ -174,10 +179,22 @@ export default function ContactForm() {
         >
           {status === "success" &&
             "Thank you—your request was sent. Bronsen will be in touch soon."}
-          {status === "error" && (
+          {(status === "error" || status === "delayed") && (
             <>
-              The form could not send right now. Please email{" "}
-              <a href={`mailto:${contactEmail}`}>{contactEmail}</a> or
+              {status === "delayed"
+                ? "We’re still waiting for confirmation."
+                : "We couldn’t confirm delivery."}{" "}
+              <button
+                type="button"
+                className="contact-form__draft"
+                onClick={(event) => {
+                  const form = event.currentTarget.form;
+                  if (form) window.location.href = inquiryEmail(contactEmail, new FormData(form));
+                }}
+              >
+                Open an email draft with your details
+              </button>{" "}
+              and send it to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, or
               call <a href="tel:+12072175724">(207) 217-5724</a>.
             </>
           )}

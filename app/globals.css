@@ -197,6 +197,8 @@ textarea { resize: vertical; }
 .contact-form__consent input { width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; }
 .contact-form__status { font-size: 13px; margin-top: 12px; }
 .contact-form__status--error { color: #982917; }
+.contact-form__status a, .contact-form__draft { text-decoration: underline; overflow-wrap: anywhere; }
+.contact-form__draft { font: inherit; font-weight: 700; color: inherit; cursor: pointer; border: 0; padding: 0; background: transparent; text-align: left; max-width: 100%; }
 .contact-form__honeypot { display: none; }
 .footer { padding-block: 32px; font-size: 14px; }
 .footer .brand img { width: 220px; }

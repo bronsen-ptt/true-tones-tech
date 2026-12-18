@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { inquiryEmail } from "../app/inquiry-email.mjs";
 
 async function render() {
   return readFile(new URL("../out/index.html", import.meta.url), "utf8");
@@ -75,6 +76,25 @@ test("renders a complete and accessible contact form", async () => {
   assert.match(source, /aria-live="polite"/);
   assert.match(source, /status === "success"/);
   assert.match(source, /status === "error"/);
+});
+
+test("the email fallback preserves inquiry text without exposing hidden form fields or adding recipients", () => {
+  const data = new FormData();
+  data.set("Name", "Sam & Pat");
+  data.set("email", "info+website@example.org");
+  data.set("Service needed", "Website + Outreach");
+  data.set("Message", "Sunday at 9?\nPlease check #2 &cc=other@example.org");
+  data.set("_subject", "Ignore this");
+  data.set("_honey", "Hidden");
+  const draft = new URL(inquiryEmail("bronsen@truetonestech.com", data));
+  assert.equal(draft.protocol, "mailto:");
+  assert.equal(draft.pathname, "bronsen@truetonestech.com");
+  assert.deepEqual([...draft.searchParams.keys()], ["subject", "body"]);
+  assert.equal(draft.searchParams.get("subject"), "New True Tones Tech website inquiry");
+  assert.equal(draft.searchParams.get("body"), [
+    "Name: Sam & Pat", "Email: info+website@example.org", "Service needed: Website + Outreach",
+    "", "Sunday at 9?", "Please check #2 &cc=other@example.org",
+  ].join("\r\n"));
 });
 
 test("monthly plans lead the page and AV is quoted separately", async () => {
