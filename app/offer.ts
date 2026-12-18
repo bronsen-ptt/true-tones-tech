@@ -28,6 +28,7 @@ export const review = "Website cost & hosting review";
 export const setup = "New website or redesign";
 export const onsite = "On-site AV installation & integration";
 export const facebook = "https://www.facebook.com/profile.php?id=61597767268810";
+export const contactEmail = "bronsen@truetonestech.com";
 
 export const services = [
   ...plans.map(plan => plan.name), review, setup, onsite,

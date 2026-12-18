@@ -1,11 +1,11 @@
 "use client";
 
-import { services } from "./offer";
+import { contactEmail, services } from "./offer";
 import { FormEvent, useState } from "react";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/bronsendh@gmail.com";
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${contactEmail}`;
 
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -48,7 +48,7 @@ export default function ContactForm() {
   return (
     <form
       className="contact-form"
-      action="https://formsubmit.co/bronsendh@gmail.com"
+      action={`https://formsubmit.co/${contactEmail}`}
       method="POST"
       onSubmit={handleSubmit}
     >
@@ -177,7 +177,7 @@ export default function ContactForm() {
           {status === "error" && (
             <>
               The form could not send right now. Please email{" "}
-              <a href="mailto:bronsendh@gmail.com">bronsendh@gmail.com</a> or
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a> or
               call <a href="tel:+12072175724">(207) 217-5724</a>.
             </>
           )}

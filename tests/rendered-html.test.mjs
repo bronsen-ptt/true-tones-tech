@@ -66,7 +66,12 @@ test("renders a complete and accessible contact form", async () => {
   );
   assert.match(html, /name="_honey"/);
   assert.match(html, /type="submit"/);
-  assert.match(source, /formsubmit\.co\/ajax\/bronsendh@gmail\.com/);
+  const email = "bronsen@truetonestech.com";
+  assert.ok(html.includes(`href="mailto:${email}">${email}</a>`));
+  assert.ok(html.includes(`"email":"mailto:${email}"`));
+  assert.ok(html.includes(`action="https://formsubmit.co/${email}"`));
+  assert.ok(source.includes("https://formsubmit.co/ajax/${contactEmail}"));
+  assert.doesNotMatch(html, /@gmail\.com/i);
   assert.match(source, /aria-live="polite"/);
   assert.match(source, /status === "success"/);
   assert.match(source, /status === "error"/);

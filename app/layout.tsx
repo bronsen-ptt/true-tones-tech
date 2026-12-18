@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/newsreader/standard-italic.css";
-import { facebook, plans } from "./offer";
+import { contactEmail, facebook, plans } from "./offer";
 import "./globals.css";
 
 const canonicalUrl = "https://truetonestech.com/";
@@ -17,7 +17,7 @@ const organizationJsonLd = {
   logo: `${canonicalUrl}assets/logos/ttt-primary-reverse.svg`,
   image: `${canonicalUrl}church-care.jpg`,
   description,
-  email: "mailto:bronsendh@gmail.com",
+  email: `mailto:${contactEmail}`,
   telephone: "+1-207-217-5724",
   founder: {
     "@type": "Person",

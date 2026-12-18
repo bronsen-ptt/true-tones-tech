@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ContactForm from "./contact-form";
 import Navigation from "./navigation";
-import { facebook, onsite, plans, review, setup } from "./offer";
+import { contactEmail, facebook, onsite, plans, review, setup } from "./offer";
 import ServiceRequestLink from "./service-request-link";
 import TestimonialCarousel from "./testimonial-carousel";
 
@@ -142,7 +142,7 @@ export default function Home() {
               <p>I’m Bronsen Hartley, founder of True Tones Tech. I’ll personally review your request. We can start with a 20-minute call about your website or a walkthrough of your on-site needs.</p>
               <address>
                 <a href="tel:+12072175724">(207) 217-5724</a>
-                <a href="mailto:bronsendh@gmail.com">bronsendh@gmail.com</a>
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
                 <a href={facebook}>Find True Tones Tech on Facebook ↗</a>
               </address>
             </div>
